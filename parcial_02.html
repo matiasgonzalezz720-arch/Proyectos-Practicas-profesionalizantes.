@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Matias Gonzalez">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ficha completa de One Piece — Mundo Manga">
+    <title>One Piece — Mundo Manga</title>
+
+    <style>
+        :root {
+            --rojo: #c62828;
+            --naranja: #ff8f00;
+            --marron: #7b2f00;
+            --crema: #fffaf5;
+            --crema-oscura: #ffe0b2;
+            --texto: #3f2614;
+            --borde: rgba(123, 47, 0, 0.14);
+            --sombra: 0 18px 30px rgba(91, 40, 9, 0.12);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background:
+                radial-gradient(circle at top, rgba(255,255,255,0.95), rgba(255,255,255,0.35) 18%, transparent 19%),
+                radial-gradient(circle at right top, rgba(255, 184, 77, 0.18), transparent 18%),
+                linear-gradient(135deg, #fffaf5 0%, #ffe7c2 45%, #ffd8a8 100%);
+            color: var(--texto);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; }
+
+        /* ── Header ── */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: linear-gradient(135deg, #b71c1c 0%, #ff9800 100%);
+            color: #fff;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+            padding: 10px 16px;
+        }
+
+        .header-inner {
+            width: min(1180px, calc(100% - 24px));
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand { display: flex; flex-direction: column; gap: 2px; }
+        .brand span {
+            font-size: 0.9rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+        .brand h1 {
+            color: #fff;
+            font-size: clamp(1.2rem, 2vw, 1.6rem);
+            line-height: 1.1;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+        nav a {
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background 0.25s, transform 0.2s;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(255,255,255,0.08);
+        }
+        nav a:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); opacity: 1; }
+        nav a.active { background: rgba(255,255,255,0.28); }
+
+        .menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #fff;
+            padding: 4px 8px;
+        }
+        nav.nav-open { display: flex !important; }
+
+        /* ── Layout ── */
+        main {
+            width: min(1180px, calc(100% - 24px));
+            margin: 0 auto;
+            padding: 28px 0 48px;
+        }
+
+        /* ── Breadcrumb ── */
+        .breadcrumb {
+            font-size: 0.85rem;
+            color: #9c6d3e;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .breadcrumb a { color: var(--rojo); font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; opacity: 1; }
+        .breadcrumb span { opacity: 0.5; }
+
+        /* ── Hero del manga ── */
+        .manga-hero {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 24px;
+            align-items: start;
+            margin-bottom: 32px;
+            animation: fadeSlideIn 0.5s ease both;
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .cover-box {
+            background: rgba(255,250,245,0.95);
+            border: 1px solid var(--borde);
+            border-radius: 18px;
+            box-shadow: var(--sombra);
+            overflow: hidden;
+            position: sticky;
+            top: 80px;
+        }
+        .cover-box img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            display: block;
+        }
+        .cover-placeholder {
+            width: 100%;
+            height: 360px;
+            background: linear-gradient(135deg, #ffe0b2, #ffcc80);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+        }
+        .cover-meta {
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .score-big {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .score-big strong {
+            font-size: 2rem;
+            color: var(--rojo);
+            line-height: 1;
+        }
+        .stars { color: #ff8f00; font-size: 1.1rem; letter-spacing: 2px; }
+        .score-label { font-size: 0.78rem; color: #9c6d3e; }
+
+        .info-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255,143,0,0.1);
+            border: 1px solid rgba(255,143,0,0.22);
+            border-radius: 999px;
+            padding: 5px 10px;
+            font-size: 0.82rem;
+            color: #7b4010;
+            font-weight: 600;
+        }
+
+        /* ── Panel info principal ── */
+        .info-panel {
+            background: rgba(255,250,245,0.95);
+            border: 1px solid var(--borde);
+            border-radius: 18px;
+            box-shadow: var(--sombra);
+            padding: 26px;
+            animation: fadeSlideIn 0.55s ease 0.1s both;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: rgba(198,40,40,0.08);
+            color: #9c3c08;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 0.72rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .manga-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--marron);
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+        .manga-subtitle {
+            font-size: 1.1rem;
+            color: #c26a00;
+            margin-bottom: 16px;
+            font-style: italic;
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 18px;
+        }
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(255,143,0,0.12);
+            color: #8e4d11;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .sinopsis {
+            font-size: 1rem;
+            color: #5f4733;
+            line-height: 1.75;
+            margin-bottom: 20px;
+            border-left: 3px solid var(--naranja);
+            padding-left: 14px;
+        }
+
+        /* ── Ficha técnica ── */
+        .ficha {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .ficha-item {
+            background: linear-gradient(135deg, #fff 0%, #fff7ee 100%);
+            border: 1px solid rgba(255,143,0,0.18);
+            border-radius: 12px;
+            padding: 10px 14px;
+        }
+        .ficha-item dt {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #9c6d3e;
+            margin-bottom: 3px;
+        }
+        .ficha-item dd {
+            font-size: 0.95rem;
+            color: var(--marron);
+            font-weight: 600;
+        }
+
+        /* ── Secciones inferiores ── */
+        .section-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        .panel {
+            background: rgba(255,250,245,0.95);
+            border: 1px solid var(--borde);
+            border-radius: 18px;
+            box-shadow: var(--sombra);
+            padding: 20px;
+        }
+
+        .panel h3 {
+            font-size: 1.1rem;
+            color: var(--marron);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        /* Arcos */
+        .arc-list { display: grid; gap: 8px; }
+        .arc-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(145deg, #fff, #fff7ee);
+            border: 1px solid rgba(255,143,0,0.18);
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .arc-item:hover { transform: translateX(4px); box-shadow: -4px 0 0 var(--naranja); }
+        .arc-num {
+            font-weight: 800;
+            color: var(--rojo);
+            min-width: 28px;
+        }
+        .arc-name { flex: 1; color: var(--marron); }
+        .arc-vols { font-size: 0.78rem; color: #9c6d3e; }
+
+        /* Personajes */
+        .char-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        .char-card {
+            background: linear-gradient(145deg, #fff, #fff7ee);
+            border: 1px solid rgba(255,143,0,0.18);
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .char-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(130,68,15,0.14); }
+        .char-emoji { font-size: 2rem; margin-bottom: 5px; }
+        .char-name { font-size: 0.88rem; font-weight: 700; color: var(--marron); }
+        .char-role { font-size: 0.75rem; color: #9c6d3e; }
+
+        /* Reseñas */
+        .review-list { display: grid; gap: 10px; }
+        .review {
+            background: linear-gradient(135deg, #fff 0%, #fffaf0 100%);
+            border-left: 4px solid #ff8f00;
+            border-radius: 12px;
+            padding: 12px 14px;
+        }
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        .review-author { font-weight: 700; color: var(--marron); font-size: 0.9rem; }
+        .review-stars { color: #ff8f00; font-size: 0.85rem; }
+        .review p { color: #5c452d; font-size: 0.88rem; }
+        .review time { font-size: 0.75rem; color: #9c6d3e; display: block; margin-top: 5px; }
+
+        /* Formulario de reseña */
+        .review-form {
+            background: rgba(255,250,245,0.95);
+            border: 1px solid var(--borde);
+            border-radius: 18px;
+            box-shadow: var(--sombra);
+            padding: 22px;
+            margin-bottom: 20px;
+            animation: fadeSlideIn 0.55s ease 0.2s both;
+        }
+        .review-form h3 {
+            font-size: 1.1rem;
+            color: var(--marron);
+            margin-bottom: 14px;
+        }
+        .field { margin-bottom: 12px; }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #6f4d2a;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid rgba(179,89,0,0.28);
+            border-radius: 12px;
+            background: #fffaf5;
+            color: var(--texto);
+            font-size: 0.95rem;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+        input:hover, select:hover, textarea:hover {
+            border-color: rgba(255,143,0,0.55);
+            background: #fff;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #ff8f00;
+            box-shadow: 0 0 0 4px rgba(255,143,0,0.14);
+            background: #fff;
+        }
+        textarea { min-height: 90px; resize: vertical; }
+
+        button {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #e53935 0%, #ffb300 100%);
+            color: #fff;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 10px 18px rgba(229,57,53,0.25);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        button:hover { transform: translateY(-2px); box-shadow: 0 14px 24px rgba(229,57,53,0.3); }
+
+        /* ── Footer ── */
+        footer {
+            background: linear-gradient(135deg, #7a2a18 0%, #b44322 100%);
+            color: #fff;
+            padding: 22px 0;
+            margin-top: 20px;
+        }
+        .footer-inner {
+            width: min(1180px, calc(100% - 24px));
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        footer p { opacity: 0.95; font-size: 0.9rem; }
+
+        /* ── Responsive ── */
+        @media (max-width: 900px) {
+            .manga-hero { grid-template-columns: 1fr; }
+            .cover-box { position: static; }
+            .cover-box img, .cover-placeholder { height: 220px; }
+            .section-grid { grid-template-columns: 1fr; }
+            .ficha { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .menu { display: block; }
+            nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                background: rgba(0,0,0,0.15);
+                border-radius: 12px;
+                padding: 8px;
+                margin-top: 8px;
+            }
+            nav.nav-open { display: flex !important; }
+            .header-inner { justify-content: space-between; }
+            .char-grid { grid-template-columns: repeat(2, 1fr); }
+            .ficha { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header>
+    <div class="header-inner">
+        <div class="brand">
+            <span>Mundo Manga</span>
+            <h1>Tu portal de manga y cultura otaku</h1>
+        </div>
+        <button class="menu" id="hamburger" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        <nav id="main-nav">
+            <a href="parcial_completo.html">Inicio</a>
+            <a href="parcial_completo.html#mangas" class="active">Mangas</a>
+            <a href="parcial_completo.html#autores">Autores</a>
+            <a href="parcial_completo.html#generos">Géneros</a>
+            <a href="parcial_completo.html#ranking">Ranking</a>
+            <a href="parcial_completo.html#tips">Consejos</a>
+            <a href="parcial_completo.html#contacto">Contacto</a>
+        </nav>
+    </div>
+</header>
+
+<!-- ── Main ── -->
+<main>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="parcial_completo.html">Inicio</a>
+        <span>›</span>
+        <a href="parcial_completo.html#mangas">Mangas</a>
+        <span>›</span>
+        <mark style="background:rgba(198,40,40,0.1);color:var(--marron);border-radius:4px;padding:0 5px">One Piece</mark>
+    </nav>
+
+    <!-- Hero del manga -->
+    <div class="manga-hero">
+
+        <!-- Portada -->
+        <aside class="cover-box">
+            <img
+                src="https://i.pinimg.com/control1/736x/d4/fb/a6/d4fba6da3f28271e6fb7de2cde1f4390.jpg"
+                alt="Portada de One Piece"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+            >
+            <div class="cover-placeholder" style="display:none">🏴‍☠️</div>
+            <div class="cover-meta">
+                <div class="score-big">
+                    <strong>9.8</strong>
+                    <div>
+                        <div class="stars">★★★★★</div>
+                        <div class="score-label">Puntuación global</div>
+                    </div>
+                </div>
+                <span class="info-pill">📚 108+ volúmenes</span>
+                <span class="info-pill">✅ En publicación</span>
+                <span class="info-pill">🌍 Disponible en español</span>
+            </div>
+        </aside>
+
+        <!-- Info principal -->
+        <article class="info-panel">
+            <span class="eyebrow">Aventura · Acción · Fantasía</span>
+            <h2 class="manga-title">One Piece</h2>
+            <p class="manga-subtitle">ワンピース — El tesoro más grande del mundo</p>
+
+            <div class="tag-row">
+                <span class="tag">Aventura</span>
+                <span class="tag">Acción</span>
+                <span class="tag">Fantasía</span>
+                <span class="tag">Comedia</span>
+                <span class="tag">Shōnen</span>
+            </div>
+
+            <p class="sinopsis">
+                Monkey D. Luffy es un joven que, tras comer la Fruta Gomu Gomu, adquirió un cuerpo de goma. Su sueño: convertirse en el Rey de los Piratas encontrando el tesoro legendario conocido como el <mark style="background:rgba(255,143,0,0.18);color:var(--marron);border-radius:3px;padding:0 3px">One Piece</mark>. Para ello, recluta a una variopinta tripulación y surca los mares del Gran Line enfrentando rivales cada vez más poderosos.
+            </p>
+
+            <!-- Ficha técnica -->
+            <dl class="ficha">
+                <div class="ficha-item">
+                    <dt>Autor</dt>
+                    <dd>Eiichiro Oda</dd>
+                </div>
+                <div class="ficha-item">
+                    <dt>Editorial original</dt>
+                    <dd>Shueisha</dd>
+                </div>
+                <div class="ficha-item">
+                    <dt>Inicio de publicación</dt>
+                    <dd><time datetime="1997-07-22">22 de julio, 1997</time></dd>
+                </div>
+                <div class="ficha-item">
+                    <dt>Estado</dt>
+                    <dd>En publicación</dd>
+                </div>
+                <div class="ficha-item">
+                    <dt>Revista</dt>
+                    <dd>Weekly Shōnen Jump</dd>
+                </div>
+                <div class="ficha-item">
+                    <dt>Demografía</dt>
+                    <dd>Shōnen (jóvenes)</dd>
+                </div>
+                <div class="ficha-item">
+                    <dt>Volúmenes</dt>
+                    <dd>108+ (en curso)</dd>
+                </div>
+                <div class="ficha-item">
+                    <dt>Adaptación anime</dt>
+                    <dd>Sí — Toei Animation</dd>
+                </div>
+            </dl>
+
+            <!-- Details/summary: dato extra -->
+            <details style="background:linear-gradient(135deg,#fff,#fff7ee);border:1px solid rgba(255,143,0,0.2);border-radius:12px;padding:12px 14px;">
+                <summary style="cursor:pointer;font-weight:700;color:var(--marron);font-size:0.95rem">
+                    ¿Sabías que...?
+                </summary>
+                <p style="margin-top:10px;color:#5c452d;font-size:0.9rem">
+                    One Piece entró en el Libro Guinness de los Récords como la serie de cómic más vendida de un solo autor, con más de <strong>530 millones de copias</strong> en circulación en todo el mundo hasta 2024.
+                </p>
+            </details>
+        </article>
+    </div>
+
+    <!-- Arcos y personajes -->
+    <div class="section-grid">
+
+        <!-- Arcos narrativos -->
+        <section class="panel">
+            <h3>⚓ Arcos principales</h3>
+            <div class="arc-list">
+                <div class="arc-item">
+                    <span class="arc-num">01</span>
+                    <span class="arc-name">East Blue</span>
+                    <span class="arc-vols">Vol. 1–12</span>
+                </div>
+                <div class="arc-item">
+                    <span class="arc-num">02</span>
+                    <span class="arc-name">Alabasta</span>
+                    <span class="arc-vols">Vol. 13–24</span>
+                </div>
+                <div class="arc-item">
+                    <span class="arc-num">03</span>
+                    <span class="arc-name">Skypiea</span>
+                    <span class="arc-vols">Vol. 24–32</span>
+                </div>
+                <div class="arc-item">
+                    <span class="arc-num">04</span>
+                    <span class="arc-name">Water 7 / Enies Lobby</span>
+                    <span class="arc-vols">Vol. 32–46</span>
+                </div>
+                <div class="arc-item">
+                    <span class="arc-num">05</span>
+                    <span class="arc-name">Marineford</span>
+                    <span class="arc-vols">Vol. 54–61</span>
+                </div>
+                <div class="arc-item">
+                    <span class="arc-num">06</span>
+                    <span class="arc-name">Wano Kuni</span>
+                    <span class="arc-vols">Vol. 91–105</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Personajes -->
+        <section class="panel">
+            <h3>👥 Tripulación Sombrero de Paja</h3>
+            <div class="char-grid">
+                <figure class="char-card">
+                    <div class="char-emoji">🏴‍☠️</div>
+                    <figcaption>
+                        <div class="char-name">Monkey D. Luffy</div>
+                        <div class="char-role">Capitán · Gomu Gomu</div>
+                    </figcaption>
+                </figure>
+                <figure class="char-card">
+                    <div class="char-emoji">⚔️</div>
+                    <figcaption>
+                        <div class="char-name">Roronoa Zoro</div>
+                        <div class="char-role">Espadachín · 3 espadas</div>
+                    </figcaption>
+                </figure>
+                <figure class="char-card">
+                    <div class="char-emoji">🗺️</div>
+                    <figcaption>
+                        <div class="char-name">Nami</div>
+                        <div class="char-role">Navegante · Clima</div>
+                    </figcaption>
+                </figure>
+                <figure class="char-card">
+                    <div class="char-emoji">🎸</div>
+                    <figcaption>
+                        <div class="char-name">Brook</div>
+                        <div class="char-role">Músico · Yomi Yomi</div>
+                    </figcaption>
+                </figure>
+                <figure class="char-card">
+                    <div class="char-emoji">🍖</div>
+                    <figcaption>
+                        <div class="char-name">Sanji</div>
+                        <div class="char-role">Cocinero · Diablo</div>
+                    </figcaption>
+                </figure>
+                <figure class="char-card">
+                    <div class="char-emoji">🦌</div>
+                    <figcaption>
+                        <div class="char-name">Tony Tony Chopper</div>
+                        <div class="char-role">Médico · Hito Hito</div>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+    </div>
+
+    <!-- Reseñas -->
+    <section class="panel" style="margin-bottom:20px;animation:fadeSlideIn 0.55s ease 0.25s both">
+        <h3>💬 Reseñas de la comunidad</h3>
+        <div class="review-list">
+            <div class="review">
+                <div class="review-header">
+                    <span class="review-author">Carlos M.</span>
+                    <span class="review-stars">★★★★★</span>
+                </div>
+                <p>La mejor obra de la historia del manga. Cada arco supera al anterior y los personajes tienen un desarrollo increíble. Imposible dejar de leer.</p>
+                <time datetime="2025-11-10">10 de noviembre, 2025</time>
+            </div>
+            <div class="review">
+                <div class="review-header">
+                    <span class="review-author">Valentina R.</span>
+                    <span class="review-stars">★★★★★</span>
+                </div>
+                <p>Empecé el manga por el anime y fue una decisión genial. El arte de Oda mejora constantemente y las historias son emocionalmente arrolladoras.</p>
+                <time datetime="2026-02-04">4 de febrero, 2026</time>
+            </div>
+            <div class="review">
+                <div class="review-header">
+                    <span class="review-author">Tomás P.</span>
+                    <span class="review-stars">★★★★☆</span>
+                </div>
+                <p>Muy buena serie, aunque los arcos más recientes se sienten largos. Aun así es difícil encontrar algo que lo iguale en escala y ambición narrativa.</p>
+                <time datetime="2026-04-18">18 de abril, 2026</time>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario para dejar reseña -->
+    <div class="review-form">
+        <h3>✍️ Dejá tu reseña</h3>
+        <form id="reviewForm" novalidate>
+            <div class="field">
+                <label for="rNombre">Nombre *</label>
+                <input type="text" id="rNombre" name="nombre" placeholder="Tu nombre" required minlength="3" maxlength="60" autocomplete="name">
+            </div>
+            <div class="field">
+                <label for="rPuntaje">Puntaje *</label>
+                <select id="rPuntaje" name="puntaje" required>
+                    <option value="" disabled selected>Seleccioná un puntaje</option>
+                    <option value="5">★★★★★ — Obra maestra</option>
+                    <option value="4">★★★★☆ — Muy bueno</option>
+                    <option value="3">★★★☆☆ — Bueno</option>
+                    <option value="2">★★☆☆☆ — Regular</option>
+                    <option value="1">★☆☆☆☆ — Malo</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="rTexto">Reseña * <span id="rCount" style="font-weight:400;color:#9c6d3e">(0/400)</span></label>
+                <textarea id="rTexto" name="resena" placeholder="Contá tu experiencia con One Piece..." required minlength="10" maxlength="400"></textarea>
+            </div>
+            <button type="submit">Publicar reseña</button>
+        </form>
+    </div>
+
+</main>
+
+<!-- ── Footer ── -->
+<footer>
+    <div class="footer-inner">
+        <p>© 2026 Mundo Manga</p>
+        <p>Proyecto académico de Práctica Profesional I</p>
+        <p>Diseño mejorado · contenido ampliado · experiencia más atractiva</p>
+    </div>
+</footer>
+
+<script>
+    // Hamburguesa
+    const hamburger = document.getElementById('hamburger');
+    const mainNav   = document.getElementById('main-nav');
+    hamburger.addEventListener('click', () => {
+        const isOpen = mainNav.classList.toggle('nav-open');
+        hamburger.setAttribute('aria-expanded', isOpen);
+        hamburger.textContent = isOpen ? '✕' : '☰';
+    });
+    mainNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            mainNav.classList.remove('nav-open');
+            hamburger.textContent = '☰';
+            hamburger.setAttribute('aria-expanded', false);
+        });
+    });
+
+    // Contador textarea
+    const rTexto = document.getElementById('rTexto');
+    const rCount = document.getElementById('rCount');
+    rTexto.addEventListener('input', () => {
+        rCount.textContent = `(${rTexto.value.length}/400)`;
+        rCount.style.color = rTexto.value.length > 370 ? '#c62828' : '#9c6d3e';
+    });
+
+    // Submit reseña
+    const reviewForm = document.getElementById('reviewForm');
+    reviewForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!reviewForm.checkValidity()) {
+            reviewForm.reportValidity();
+            return;
+        }
+        const btn = reviewForm.querySelector('button');
+        btn.textContent = '✔ ¡Reseña publicada!';
+        btn.style.background = 'linear-gradient(135deg,#2e7d32,#66bb6a)';
+        btn.disabled = true;
+        setTimeout(() => {
+            btn.textContent = 'Publicar reseña';
+            btn.style.background = '';
+            btn.disabled = false;
+            reviewForm.reset();
+            rCount.textContent = '(0/400)';
+        }, 3000);
+    });
+</script>
+
+</body>
+</html>

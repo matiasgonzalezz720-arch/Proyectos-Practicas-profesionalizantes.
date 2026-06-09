@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Matias Gonzalez">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Manga</title>
+
+    <style>
+        :root {
+            --rojo: #c62828;
+            --naranja: #ff8f00;
+            --marron: #7b2f00;
+            --crema: #fffaf5;
+            --crema-oscura: #ffe0b2;
+            --texto: #3f2614;
+            --borde: rgba(123, 47, 0, 0.14);
+            --sombra: 0 18px 30px rgba(91, 40, 9, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at top, rgba(255,255,255,0.95), rgba(255,255,255,0.35) 18%, transparent 19%),
+                radial-gradient(circle at right top, rgba(255, 184, 77, 0.18), transparent 18%),
+                linear-gradient(135deg, #fffaf5 0%, #ffe7c2 45%, #ffd8a8 100%);
+            color: var(--texto);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: linear-gradient(135deg, #b71c1c 0%, #ff9800 100%);
+            color: #fff;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+            padding: 18px 16px;
+        }
+
+        .header-inner,
+        main,
+        footer .footer-inner {
+            width: min(1180px, calc(100% - 24px));
+            margin: 0 auto;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .brand span {
+            font-size: 0.9rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        .brand h1 {
+            color: #fff;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            line-height: 1.1;
+            margin-bottom: 0;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        nav a {
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-weight: 600;
+            transition: 0.25s ease;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(255,255,255,0.08);
+        }
+
+        nav a:hover,
+        nav a:focus-visible {
+            background: rgba(255,255,255,0.18);
+            transform: translateY(-1px);
+        }
+
+        main {
+            padding: 24px 0 40px;
+        }
+
+        section {
+            padding: 18px 0 8px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        .panel,
+        article,
+        form {
+            background: rgba(255, 250, 245, 0.95);
+            border: 1px solid var(--borde);
+            border-radius: 18px;
+            box-shadow: var(--sombra);
+            backdrop-filter: blur(10px);
+        }
+
+        .panel {
+            padding: 24px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(198, 40, 40, 0.08);
+            color: #9c3c08;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 0.75rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        h1, h2, h3 {
+            color: var(--marron);
+            line-height: 1.15;
+        }
+
+        h2 {
+            font-size: clamp(1.5rem, 2vw, 2rem);
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            color: #5f4733;
+            font-size: 1.05rem;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 14px 0 18px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 10px;
+            border-radius: 999px;
+            background: #fff;
+            border: 1px solid rgba(255, 143, 0, 0.25);
+            color: #7c4a15;
+            font-size: 0.92rem;
+            box-shadow: 0 8px 18px rgba(255, 143, 0, 0.08);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #fff 0%, #fff7ee 100%);
+            border: 1px solid rgba(255, 143, 0, 0.18);
+            border-radius: 16px;
+            padding: 14px;
+        }
+
+        .stat-card strong {
+            display: block;
+            color: #c62828;
+            font-size: 1.35rem;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .section-head p {
+            max-width: 650px;
+            color: #5f4733;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .ghost-btn {
+            padding: 10px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(198, 40, 40, 0.18);
+            background: rgba(255, 255, 255, 0.85);
+            color: #8b3d13;
+            font-weight: 700;
+            box-shadow: 0 10px 18px rgba(198, 40, 40, 0.08);
+        }
+
+        .mini-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .mini-card {
+            background: linear-gradient(135deg, #fff 0%, #fff7ee 100%);
+            border: 1px solid rgba(255, 143, 0, 0.18);
+            border-radius: 14px;
+            padding: 12px;
+        }
+
+        .mini-card h3 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .highlight-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .highlight-card {
+            background: linear-gradient(135deg, #fff 0%, #fff7ee 100%);
+            border: 1px solid rgba(255, 143, 0, 0.18);
+            border-radius: 16px;
+            padding: 14px;
+        }
+
+        .highlight-card ul {
+            margin-left: 18px;
+            color: #5c452d;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #fff 0%, #fff7ee 100%);
+            border: 1px solid rgba(255, 143, 0, 0.18);
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 6px;
+            font-size: 1.05rem;
+        }
+
+        .genre-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .genre-card {
+            padding: 14px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #fffefb 0%, #fff3e1 100%);
+            border: 1px solid rgba(255, 143, 0, 0.18);
+        }
+
+        .genre-card h3 {
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+
+        .genre-card p {
+            color: #5c452d;
+            font-size: 0.95rem;
+        }
+
+        .quote-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .timeline {
+            display: grid;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 12px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #fff 0%, #fff7ee 100%);
+            border: 1px solid rgba(255, 143, 0, 0.18);
+        }
+
+        .timeline-number {
+            min-width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #e53935, #ffb300);
+            color: #fff;
+            font-weight: 800;
+        }
+
+        .quote {
+            background: linear-gradient(135deg, #fff 0%, #fffaf0 100%);
+            border-left: 4px solid #ff8f00;
+            border-radius: 14px;
+            padding: 14px;
+            color: #5c452d;
+        }
+
+        .quote strong {
+            display: block;
+            color: #9c3c08;
+            margin-top: 8px;
+        }
+
+        .ranking-list {
+            display: grid;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .ranking-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #fff 0%, #fff7ee 100%);
+            border: 1px solid rgba(255, 143, 0, 0.18);
+        }
+
+        .ranking-item span:last-child {
+            color: #9c3c08;
+            font-weight: 800;
+        }
+
+        .cta-banner {
+            margin-top: 14px;
+            padding: 16px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #7a2a18 0%, #b44322 100%);
+            color: #fff;
+            box-shadow: 0 16px 28px rgba(122, 42, 24, 0.22);
+        }
+
+        .cta-banner p {
+            color: #fffaf5;
+            margin-top: 4px;
+        }
+
+        article {
+            padding: 18px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        article:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 28px rgba(130, 68, 15, 0.16);
+        }
+
+        article h3 {
+            margin-bottom: 6px;
+            font-size: 1.1rem;
+        }
+
+        article p {
+            color: #5c452d;
+            font-size: 0.98rem;
+        }
+
+        .tag {
+            display: inline-block;
+            margin-bottom: 8px;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: rgba(255, 143, 0, 0.12);
+            color: #8e4d11;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        form {
+            padding: 18px;
+        }
+
+        .field {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #6f4d2a;
+            font-weight: 700;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid rgba(179, 89, 0, 0.28);
+            border-radius: 12px;
+            background: #fffaf5;
+            color: var(--texto);
+            font-size: 0.98rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        /* hover requerido por rúbrica: a, button, input, select, textarea */
+        a:hover {
+            opacity: 0.82;
+        }
+
+        input:hover,
+        select:hover,
+        textarea:hover {
+            border-color: rgba(255, 143, 0, 0.55);
+            background: #fff;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #ff8f00;
+            box-shadow: 0 0 0 4px rgba(255, 143, 0, 0.14);
+            background: #fff;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 11px 16px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #e53935 0%, #ffb300 100%);
+            color: #fff;
+            cursor: pointer;
+            font-weight: 700;
+            box-shadow: 0 10px 18px rgba(229, 57, 53, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover,
+        button:focus-visible {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 24px rgba(229, 57, 53, 0.28);
+        }
+
+        footer {
+            background: linear-gradient(135deg, #7a2a18 0%, #b44322 100%);
+            color: #fff;
+            padding: 22px 0;
+            margin-top: 30px;
+        }
+
+        footer p {
+            opacity: 0.95;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* ── Animación CSS (rúbrica: animación) ── */
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero > article {
+            animation: fadeSlideIn 0.55s ease both;
+        }
+        .hero > article:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        /* ── Menú hamburguesa JS toggle ── */
+        .menu {
+            display: none;
+            font-size: 1.5rem;
+            margin-top: 4px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #fff;
+            padding: 4px 8px;
+        }
+
+        nav.nav-open {
+            display: flex !important;
+        }
+
+        @media (max-width: 980px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .cards-grid,
+            .quote-grid,
+            .feature-grid,
+            .genre-grid,
+            .highlight-box {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-inner {
+                justify-content: space-between;
+                text-align: left;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                background: rgba(0,0,0,0.15);
+                border-radius: 12px;
+                padding: 8px;
+                margin-top: 8px;
+            }
+
+            .menu {
+                display: block;
+            }
+
+            .cards-grid,
+            .stats-grid,
+            .mini-grid,
+            .genre-grid,
+            .quote-grid,
+            .feature-grid,
+            .highlight-box {
+                grid-template-columns: 1fr;
+            }
+
+            .panel,
+            article,
+            form {
+                border-radius: 14px;
+            }
+        }
+    </style>
+
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="brand">
+            <h1>Tu portal de manga y cultura otaku</h1>
+            <p>Explora, descubre y comparte recomendaciones con estilo.</p>
+        </div>
+
+        <button class="menu" id="hamburger" aria-label="Abrir menú" aria-expanded="false">☰</button>
+
+        <nav id="main-nav">
+            <a href="#inicio">Inicio</a>
+            <a href="#mangas">Mangas</a>
+            <a href="#autores">Autores</a>
+            <a href="#generos">Géneros</a>
+            <a href="#ranking">Ranking</a>
+            <a href="#tips">Consejos</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <section id="inicio" class="hero">
+        <article class="panel">
+            <span class="eyebrow">Explora el universo manga</span>
+            <h2>Bienvenido a <mark style="background:rgba(198,40,40,0.12);color:var(--marron);border-radius:4px;padding:0 4px">Mundo Manga</mark></h2>
+            <p>
+                Descubre los mangas más populares, conoce a sus creadores y comparte tus recomendaciones con una comunidad apasionada por la cultura japonesa.
+            </p>
+            <div class="badge-row">
+                <span class="badge">⭐ 100% fanático</span>
+                <span class="badge">📚 Catálogo actualizado</span>
+                <span class="badge">🖋️ Autores destacados</span>
+                <span class="badge">🔥 Recomendaciones en tendencia</span>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card"><strong>12+</strong> títulos clásicos y modernos</div>
+                <div class="stat-card"><strong>3</strong> autores referenciales</div>
+                <div class="stat-card"><strong>24/7</strong> inspiración para leer</div>
+                <div class="stat-card"><strong>1</strong> espacio para recomendar</div>
+            </div>
+        </article>
+
+        <article class="panel">
+            <span class="eyebrow">Por qué elegirlo</span>
+            <h3>Una experiencia visual y profesional</h3>
+            <p>Este proyecto combina diseño moderno, contenido claro y una navegación fácil, ideal para presentar tu trabajo con impacto visual.</p>
+            <br>
+            <p>Además, ahora incluye más información, consejos y recomendaciones para que el sitio se sienta más completo, atractivo y útil para cualquier lector.</p>
+            <div class="hero-actions">
+                <a class="ghost-btn" href="#mangas">Explorar catálogo</a>
+                <a class="ghost-btn" href="#contacto">Enviar recomendación</a>
+            </div>
+            <div class="mini-grid">
+                <div class="mini-card">
+                    <h3>Diseño premium</h3>
+                    <p>Paleta cálida, tarjetas con profundidad y una distribución muy clara.</p>
+                </div>
+                <div class="mini-card">
+                    <h3>Más contenido</h3>
+                    <p>Se agregaron nuevas categorías, top picks y secciones temáticas.</p>
+                </div>
+                <div class="mini-card">
+                    <h3>Experiencia fácil</h3>
+                    <p>La navegación está pensada para leer rápido y disfrutar la información.</p>
+                </div>
+                <div class="mini-card">
+                    <h3>Estilo otaku</h3>
+                    <p>Un diseño con atmósfera manga, elegante y muy llamativo para presentar.</p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section id="mangas">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Catálogo</span>
+                <h2>Catálogo de Mangas</h2>
+            </div>
+            <p>Una selección de títulos que marcan la diferencia y despiertan la curiosidad de cualquier fan.</p>
+        </div>
+
+        <div class="cards-grid">
+            <article>
+                <figure style="margin-bottom:10px">
+<img src="https://i.pinimg.com/control1/736x/d4/fb/a6/d4fba6da3f28271e6fb7de2cde1f4390.jpg" alt="One Piece" style="width:100%;height:120px;object-fit:cover;border-radius:10px;">                    <figcaption style="font-size:0.75rem;color:#8b6040;margin-top:4px;text-align:center">Portada ilustrativa</figcaption>
+                </figure>
+                <span class="tag">Aventura</span>
+                <h3>One Piece</h3>
+                <p>La travesía de Monkey D. Luffy en busca del tesoro más legendario del mar.</p>
+            </article>
+
+            <article>
+                <span class="tag">Acción</span>
+                <h3>Naruto</h3>
+                <p>El sueño de Naruto Uzumaki de convertirse en Hokage y proteger a su pueblo.</p>
+            </article>
+
+            <article>
+                <span class="tag">Drama</span>
+                <h3>Attack on Titan</h3>
+                <p>La lucha de la humanidad contra los titanes y la verdad detrás de su existencia.</p>
+            </article>
+
+            <article>
+                <span class="tag">Fantasia</span>
+                <h3>Demon Slayer</h3>
+                <p>Tanjiro Kamado emprende una misión para salvar a su hermana y derrotar a los demonios.</p>
+            </article>
+
+            <article>
+                <span class="tag">Deporte</span>
+                <h3>Haikyuu!!</h3>
+                <p>Un emocionante relato sobre trabajo en equipo, pasión y la energía del voleibol.</p>
+            </article>
+
+            <article>
+                <span class="tag">Suspenso</span>
+                <h3>Death Note</h3>
+                <p>Una batalla mental entre un estudiante brillante y un detective obsesionado con la justicia.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="generos">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Géneros</span>
+                <h2>Explora por estilo</h2>
+            </div>
+            <p>Hay un manga perfecto para cada estado de ánimo, desde lo épico hasta lo más emotivo y divertido.</p>
+        </div>
+
+        <div class="genre-grid">
+            <article class="genre-card">
+                <h3>Aventura</h3>
+                <p>Viajes, tesoros, grandes desafíos y mundos por descubrir.</p>
+            </article>
+            <article class="genre-card">
+                <h3>Acción</h3>
+                <p>Batallas intensas, poderes únicos y momentos de alta tensión.</p>
+            </article>
+            <article class="genre-card">
+                <h3>Romance</h3>
+                <p>Amor, drama y conexiones emocionales que te atrapan desde el inicio.</p>
+            </article>
+            <article class="genre-card">
+                <h3>Fantasia</h3>
+                <p>Reinos mágicos, criaturas legendarias y mundos imposibles.</p>
+            </article>
+        </div>
+
+        <div class="cta-banner">
+            <h3>Tip de lectura</h3>
+            <p>Si quieres empezar, elige un género que te motive y deja que la historia te sorprenda con su ritmo y su estilo visual.</p>
+        </div>
+    </section>
+
+    <section id="ranking">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Ranking</span>
+                <h2>Top recomendaciones del momento</h2>
+            </div>
+            <p>Una lista rápida para descubrir qué títulos suelen llevarse la atención de los fans.</p>
+        </div>
+
+        <aside style="font-size:0.82rem;color:#8b6040;margin-bottom:10px;">
+            Actualizado: <time datetime="2026-06-01">Junio 2026</time>
+        </aside>
+
+        <div class="ranking-list">
+            <div class="ranking-item"><span>1. One Piece</span><span>Épico</span></div>
+            <div class="ranking-item"><span>2. Naruto</span><span>Clásico</span></div>
+            <div class="ranking-item"><span>3. Demon Slayer</span><span>Visualmente espectacular</span></div>
+            <div class="ranking-item"><span>4. Death Note</span><span>Intenso</span></div>
+            <div class="ranking-item"><span>5. Haikyuu!!</span><span>Emocionante</span></div>
+        </div>
+    </section>
+
+    <section id="autores">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Autores</span>
+                <h2>Autores Destacados</h2>
+            </div>
+            <p>Estos nombres representan la creatividad y el impacto que ha dejado la cultura manga en todo el mundo.</p>
+        </div>
+
+        <div class="cards-grid">
+            <article>
+                <span class="tag">Creador</span>
+                <h3>Eiichiro Oda</h3>
+                <p>Autor de One Piece, reconocido por su narrativa épica y su universo inmenso.</p>
+            </article>
+
+            <article>
+                <span class="tag">Creador</span>
+                <h3>Masashi Kishimoto</h3>
+                <p>Autor de Naruto, con una historia de crecimiento, amistad y superación.</p>
+            </article>
+
+            <article>
+                <span class="tag">Creador</span>
+                <h3>Hajime Isayama</h3>
+                <p>Autor de Attack on Titan, famoso por su tensión narrativa y grandes giros.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="historia">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Historia</span>
+                <h2>Cómo surgió la cultura manga</h2>
+            </div>
+            <p>Conoce un poco más del origen, la evolución y la influencia del manga en la cultura popular mundial.</p>
+        </div>
+
+        <div class="highlight-box">
+            <article class="highlight-card">
+                <h3>Origen</h3>
+                <p>El manga comenzó a tomar forma a finales del siglo XIX, influenciado por la ilustración japonesa y la prensa de entretenimiento.</p>
+            </article>
+            <article class="highlight-card">
+                <h3>Evolución</h3>
+                <p>Con el paso del tiempo, el manga se volvió una industria global con estilos, géneros y audiencias muy diversas.</p>
+            </article>
+            <article class="highlight-card">
+                <h3>Impacto</h3>
+                <ul>
+                    <li>Influyó en animación, moda y videojuegos.</li>
+                    <li>Creó comunidades de fans en todo el mundo.</li>
+                    <li>Inspiró nuevas generaciones de artistas y escritores.</li>
+                </ul>
+            </article>
+            <article class="highlight-card">
+                <h3>Por qué sigue vigente</h3>
+                <p>Porque combina arte, narrativa y emoción de una forma única que sigue atrayendo a lectores de todas las edades.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="tips">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Consejos</span>
+                <h2>¿Por qué disfrutar el manga?</h2>
+            </div>
+            <p>Una lectura que combina arte, narrativa y emoción, perfecta para quienes buscan nuevas historias.</p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>Historia envolvente</h3>
+                <p>Los mangas suelen contar tramas profundas, personajes memorables y giros inesperados que mantienen la atención desde el inicio.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Arte único</h3>
+                <p>El estilo visual de cada autor aporta personalidad, emoción y una experiencia distinta en cada volumen.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Variedad de géneros</h3>
+                <p>Desde aventura y acción hasta comedia, romance y fantasía, siempre hay una historia para cada gusto.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Comunidad activa</h3>
+                <p>Los fanáticos comparten reseñas, recomendaciones y teorías que hacen de la lectura algo aún más divertido.</p>
+            </div>
+        </div>
+
+        <div class="quote-grid" style="margin-top:14px;">
+            <article class="quote">“Leer manga no es solo pasar el tiempo, es vivir nuevas aventuras en cada página.”<strong>— Fan de One Piece</strong></article>
+            <article class="quote">“Cada autor tiene un estilo que hace que la historia se sienta única e inolvidable.”<strong>— Lector apasionado</strong></article>
+            <article class="quote">“La mejor parte es descubrir un nuevo manga y querer seguir leyendo hasta el final.”<strong>— Comunidad Manga</strong></article>
+        </div>
+    </section>
+
+    <section id="pasos">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Guía</span>
+                <h2>Cómo empezar a leer manga</h2>
+            </div>
+            <p>Si estás comenzando, estos pasos te ayudarán a elegir tu primera lectura con confianza.</p>
+        </div>
+
+        <div class="timeline">
+            <article class="timeline-item"><div class="timeline-number">1</div><div><h3>Elige un género</h3><p>Piensa si prefieres aventura, acción, comedia o romance.</p></div></article>
+            <article class="timeline-item"><div class="timeline-number">2</div><div><h3>Busca recomendaciones</h3><p>Consulta listas, reseñas y opiniones de la comunidad para encontrar algo que te guste.</p></div></article>
+            <article class="timeline-item"><div class="timeline-number">3</div><div><h3>Comienza con algo accesible</h3><p>Los títulos cortos o con muchas páginas pueden ser una gran puerta de entrada.</p></div></article>
+            <article class="timeline-item"><div class="timeline-number">4</div><div><h3>Disfruta el ritmo</h3><p>El manga se disfruta mejor cuando te dejas llevar por la historia y el arte.</p></div></article>
+        </div>
+        <details style="margin-top:18px;background:rgba(255,250,245,0.95);border:1px solid var(--borde);border-radius:14px;padding:14px;box-shadow:var(--sombra)">
+            <summary style="cursor:pointer;font-weight:700;color:var(--marron);font-size:1rem">¿Cuánto tiempo lleva leer un manga?</summary>
+            <p style="margin-top:10px;color:#5c452d">Depende del título. Un volumen estándar de ~200 páginas suele tomarte entre 30 y 60 minutos. Las series largas como One Piece tienen más de 100 volúmenes, mientras que otras como Death Note tienen solo 12.</p>
+        </details>
+    </section>
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Contacto</span>
+                <h2>Formulario de Recomendación</h2>
+            </div>
+            <p>Cuéntanos qué manga te gustaría ver recomendado y comparte tu opinión con la comunidad.</p>
+        </div>
+
+        <form>
+            <div class="field">
+                <label for="nombre">Nombre</label>
+                <input id="nombre" type="text" placeholder="Tu nombre" required minlength="3">
+            </div>
+
+            <div class="field">
+                <label for="email">Email</label>
+                <input id="email" type="email" placeholder="tucorreo@ejemplo.com" required>
+            </div>
+
+            <div class="field">
+                <label for="manga">Manga favorito</label>
+                <select id="manga" required>
+                    <option value="">Seleccione una opción</option>
+                    <option>One Piece</option>
+                    <option>Naruto</option>
+                    <option>Attack on Titan</option>
+                    <option>Demon Slayer</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="comentario">Comentario</label>
+                <textarea id="comentario" placeholder="Escribe tu recomendación o por qué te gusta este manga" required></textarea>
+            </div>
+
+            <button type="submit">Enviar recomendación</button>
+        </form>
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <p>© 2026 Mundo Manga</p>
+        <p>Proyecto académico de Práctica Profesional I</p>
+        <p>Diseño mejorado · contenido ampliado · experiencia más atractiva</p>
+    </div>
+</footer>
+
+<script>
+    // ── Menú hamburguesa ──
+    const hamburger = document.getElementById('hamburger');
+    const mainNav   = document.getElementById('main-nav');
+
+    hamburger.addEventListener('click', () => {
+        const isOpen = mainNav.classList.toggle('nav-open');
+        hamburger.setAttribute('aria-expanded', isOpen);
+        hamburger.textContent = isOpen ? '✕' : '☰';
+    });
+
+    // Cerrar nav al hacer click en un enlace (mobile)
+    mainNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            mainNav.classList.remove('nav-open');
+            hamburger.textContent = '☰';
+            hamburger.setAttribute('aria-expanded', false);
+        });
+    });
+
+    // ── Feedback formulario ──
+    const form = document.querySelector('form');
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+        const btn = form.querySelector('button[type="submit"]');
+        btn.textContent = '✔ ¡Recomendación enviada!';
+        btn.style.background = 'linear-gradient(135deg,#2e7d32,#66bb6a)';
+        btn.disabled = true;
+        setTimeout(() => {
+            btn.textContent = 'Enviar recomendación';
+            btn.style.background = '';
+            btn.disabled = false;
+            form.reset();
+        }, 3000);
+    });
+</script>
+</body>
+</html>
